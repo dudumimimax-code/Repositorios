@@ -42,6 +42,8 @@ dialog{border:0;border-radius:22px;padding:24px;background:var(--pap);color:var(
 .xc{position:absolute;right:18px;bottom:62px;width:min(480px,calc(100% - 36px));height:210px;overflow:auto;margin:0;background:#14201a;color:#c9f0d8;border-radius:12px;padding:14px;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;z-index:4;box-shadow:0 16px 40px #0005}.xb{padding:26px;height:100%;display:flex;flex-direction:column}.xb .bar{flex:1;margin-top:34px;min-height:180px;height:auto}.xe{display:flex;gap:8px;text-align:center;padding-top:8px}.xe b{flex:1;font-size:13px}
 @media(max-width:900px){.abas{display:flex!important;padding:10px 12px;flex-wrap:nowrap!important}.abas button{flex:1;font-size:14px!important}.abas .novo::after{content:'';display:inline-block;width:9px;height:9px;border-radius:9px;background:#d2541f;margin-left:7px}.ag{padding:0;gap:0;grid-template:minmax(0,1fr)/minmax(0,1fr)}.cel{width:100%;border:0;border-radius:0}.ag>*{grid-area:1/1;min-width:0;border-radius:0!important}.ag[data-v="0"]>iframe,.ag[data-v="1"]>.cel{visibility:hidden}}
 @media(max-width:760px){#bs{position:fixed;right:14px;top:76px}#ti{top:138px!important}.xt span{margin:0;width:100%;font-size:13px}.xb{padding:16px}.xb .bar,.xe{gap:3px}.xe b{font-size:10px}.bar span{font-size:10px}#dm.cheio #dr{padding-block:8px}}
+#qm{position:fixed;z-index:1;inset:0 0 50%;display:none;place-items:center;padding:0 14px;background:linear-gradient(#3b3026,#6d5a45)}#qm.on{display:grid}#pa{z-index:2}#vo{z-index:3}@media(max-width:760px){#qm{padding:0 14px 4dvh}}#qi{width:min(100%,calc((46dvh - 100px)*1.6));aspect-ratio:1.6;object-fit:cover;display:block;background:#fbf4e6;border:7px solid #fbf4e6;outline:9px solid #5a3a1f;box-shadow:0 18px 30px 9px #0007}
+@media(max-width:760px){#pa{transition:none}}@media(min-width:761px){#qm{inset:0 min(410px,40vw) 0 0;padding:0 40px}#qi{width:min(100%,calc((100dvh - 160px)*1.6))}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="Galeria 3D. Use as setas do teclado para andar e girar."></canvas>
 <div id="ti"><h1>Entre. Cada quadro é um problema resolvido.</h1></div>
@@ -50,12 +52,13 @@ dialog{border:0;border-radius:22px;padding:24px;background:var(--pap);color:var(
 <p id="di">Arraste para olhar em volta. Seta para andar.</p>
 <div id="hud"><button id="ge" aria-label="Girar para a esquerda"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button id="tr" aria-label="Voltar um passo"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button><button id="fr" aria-label="Avançar um passo"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button id="gd" aria-label="Girar para a direita"><svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button></div>
 <aside id="pa" aria-live="polite"></aside>
+<div id="qm" aria-live="polite"><img id="qi" alt=""></div>
 <button id="vo"><svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar para a galeria</button>
 <dialog id="li"><div class="cab"><h2>Projetos</h2><button id="fe">Fechar</button></div><div id="ls"></div><p class="cr">Créditos: carros da oficina de Kinetic Vehicles (Sketchfab, licença Standard) e Comrade1280 (Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY 4.0</a>); planta em vaso de Rico Cilliers (Poly Haven, CC0), adaptada por Eric Chadwick / DGG (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). Carro: Kinetic Vehicles (Sketchfab). 3D com three.js.</p></dialog>
 <dialog id="dm"><div class="cab"><h2></h2><button id="df">Fechar</button></div><div id="dc"></div><div id="dr"></div></dialog>
 <div id="ca"><span>Abrindo a galeria</span><i></i></div>
 <script src="projetos.js"></script><script src="lib/three.min.js"></script>
-<script src="lib/GLTFLoader.js"></script><script src="lib/BufferGeometryUtils.js"></script><script src="lib/Reflector.js"></script><script src="lib/RoomEnvironment.js"></script>
+<script src="lib/GLTFLoader.js"></script><script src="lib/BufferGeometryUtils.js"></script><script src="lib/RoomEnvironment.js"></script>
 <script src="lib/CopyShader.js"></script><script src="lib/LuminosityHighPassShader.js"></script><script src="lib/EffectComposer.js"></script><script src="lib/RenderPass.js"></script><script src="lib/ShaderPass.js"></script><script src="lib/UnrealBloomPass.js"></script>
 <script src="dados/texturas.js"></script>
 <script src="texturas-codigo.js"></script><script src="cena.js"></script><script src="som.js"></script><script src="demos.js"></script><script src="passeio.js"></script>
