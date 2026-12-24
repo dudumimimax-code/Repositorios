@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>Painel do consultório</title>
+  <link rel="stylesheet" href="estilo.css"><style>#btn-sair{display:none}</style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="pagina pagina--larga">
+    <header class="topo topo--painel" id="topo">
+      <div>
+        <h1 class="topo__clinica" id="nome-clinica">Painel do consultório</h1>
+        <p class="topo__sub" id="usuario"></p>
+      </div>
+      <button type="button" class="botao botao--leve" id="btn-sair" hidden>Sair</button>
+    </header>
+
+    <main id="conteudo">
+      <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+      
+      <section class="login" id="tela-login" aria-labelledby="titulo-login" hidden>
+        <div class="login__topo">
+          <span class="login__icone" aria-hidden="true">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/><path d="M8.5 14.5l2.2 2.2 4.8-4.8"/></svg>
+          </span>
+          <p class="login__marca">Agenda Online</p>
+          <h2 id="titulo-login" tabindex="-1">Entrar no painel</h2>
+          <p class="login__sub">Veja e organize as consultas do seu consultório.</p>
+        </div>
+
+        <form class="login__corpo" id="form-login" novalidate>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required aria-describedby="erro-login">
+          </div>
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <div class="senha">
+              <input type="password" id="senha" autocomplete="current-password" required aria-describedby="aviso-caps erro-login">
+              <button type="button" class="senha__ver" id="btn-ver-senha" aria-pressed="false" aria-controls="senha">
+                <svg class="senha__olho" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="senha__olho-fechado" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                <span class="vh">Mostrar senha</span>
+              </button>
+            </div>
+            <p class="dica dica--alerta" id="aviso-caps" hidden>Caps Lock está ativado.</p>
+          </div>
+          <p class="erro-campo erro-campo--caixa" id="erro-login" role="alert"></p>
+          <button type="submit" class="botao" id="btn-entrar">Entrar</button>
+          <p class="login__ajuda">Esqueceu a senha? Fale com o suporte da Agenda Online.</p>
+        </form>
+
+        <p class="login__seguro">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+          Conexão segura · acesso só para consultórios cadastrados
+        </p>
+      </section>
+
+      
+      <section class="cartao cartao--estreito" id="tela-sem-vinculo" aria-labelledby="titulo-sem-vinculo" hidden>
+        <h2 id="titulo-sem-vinculo" tabindex="-1">Nenhum consultório ligado a esta conta</h2>
+        <p>Seu login funcionou, mas ainda não foi ligado a um consultório. Fale com o suporte para liberar o acesso.</p>
+      </section>
+
+      
+      <section id="tela-agenda" aria-labelledby="titulo-periodo" hidden>
+        
+        <div class="abas-painel alternar" role="group" aria-label="O que ver">
+          <button type="button" class="alternar__botao" id="aba-agenda" aria-pressed="true">Agenda</button>
+          <button type="button" class="alternar__botao" id="aba-dashboard" aria-pressed="false">Dashboard</button>
+        </div>
+
+        <div class="cartao vista-agenda">
+          <div class="agenda-topo">
+            <div class="agenda-topo__titulo">
+              <button type="button" class="botao--voltar" id="btn-voltar-visao" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                <span id="txt-voltar-visao">Voltar para a semana</span>
+              </button>
+              <div class="periodo-nav" id="periodo-nav">
+                <button type="button" class="botao--seta" id="btn-anterior">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                  <span class="vh" id="txt-anterior">Semana anterior</span>
+                </button>
+                <h2 id="titulo-periodo" tabindex="-1">Agenda</h2>
+                <button type="button" class="botao--seta" id="btn-proximo">
+                  <span class="vh" id="txt-proximo">Próxima semana</span>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+                
+                <button type="button" class="chip-voltar" id="btn-voltar-atual" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  <span id="txt-voltar-atual">Voltar para a semana atual</span>
+                </button>
+              </div>
+              <p class="resumo-agenda" id="resumo-agenda"></p>
+            </div>
+
+            <div class="agenda-controles">
+              <button type="button" class="botao botao--leve" id="btn-hoje">Hoje</button>
+              <div class="alternar" role="group" aria-label="Visualização">
+                <button type="button" class="alternar__botao" id="ver-semana" aria-pressed="true">Semana</button>
+                <button type="button" class="alternar__botao" id="ver-mes" aria-pressed="false">Mês</button>
+              </div>
+            </div>
+          </div>
+
+          <p class="carregando" id="carregando" hidden>Carregando agenda…</p>
+          <ol class="consultas" id="lista-dia" hidden></ol>
+          
+          <div class="com-laterais" id="com-laterais">
+            <button type="button" class="seta-lateral seta-lateral--esq" id="btn-anterior-lado">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+              <span class="vh" id="txt-anterior-lado">Semana anterior</span>
+            </button>
+            <div class="com-laterais__meio" id="area-deslizar">
+              <div class="semana" id="grade-semana" hidden></div>
+              <div class="mes" id="grade-mes" hidden></div>
+            </div>
+            <button type="button" class="seta-lateral seta-lateral--dir" id="btn-proximo-lado">
+              <span class="vh" id="txt-proximo-lado">Próxima semana</span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+        </div>
+
+        
+        <section class="cartao vista-agenda" aria-labelledby="titulo-bloqueios">
+          <h2 id="titulo-bloqueios">Bloqueios de horário</h2>
+          <p class="obs">Férias, cursos ou almoço. Os horários bloqueados somem da página do paciente.</p>
+
+          <details class="bloquear" id="caixa-bloquear">
+            <summary>Bloquear um horário</summary>
+            <form id="form-bloqueio" novalidate>
+              <div class="linha">
+                <div class="campo">
+                  <label for="bloq-data">Dia</label>
+                  <input type="date" id="bloq-data" required>
+                </div>
+                <div class="campo">
+                  <label for="bloq-ate-data">Até o dia <span class="dica" style="display:inline">(opcional)</span></label>
+                  <input type="date" id="bloq-ate-data" aria-describedby="dica-ate">
+                  <span class="dica" id="dica-ate">Para férias de vários dias.</span>
+                </div>
+              </div>
+              <label class="aceite" for="bloq-inteiro">
+                <input type="checkbox" id="bloq-inteiro">
+                <span>Dia inteiro</span>
+              </label>
+              <div class="linha" id="bloq-horas">
+                <div class="campo">
+                  <label for="bloq-inicio">Das</label>
+                  <input type="time" id="bloq-inicio" value="12:00" step="900">
+                </div>
+                <div class="campo">
+                  <label for="bloq-fim">Até</label>
+                  <input type="time" id="bloq-fim" value="13:00" step="900">
+                </div>
+              </div>
+              <div class="campo">
+                <label for="bloq-motivo">Motivo <span class="dica" style="display:inline">(opcional, só você vê)</span></label>
+                <input type="text" id="bloq-motivo" maxlength="80" placeholder="Ex.: Almoço, curso, congresso">
+              </div>
+              <p class="erro-campo" id="erro-bloqueio"></p>
+              <button type="submit" class="botao" id="btn-bloquear">Bloquear horário</button>
+            </form>
+          </details>
+
+          <h3 class="subtitulo">Próximos bloqueios</h3>
+          <ul class="bloqueios" id="lista-bloqueios"></ul>
+        </section>
+
+        
+        <section class="cartao vista-agenda" id="secao-google" aria-labelledby="titulo-google" hidden>
+          <h2 id="titulo-google">Google Agenda</h2>
+
+          <div id="google-ligado" hidden>
+            <p class="google-status"><span aria-hidden="true">✅</span> Conectado a <strong id="google-agenda-ligada"></strong></p>
+            <p class="obs">Consultas novas, cancelamentos e mudanças aparecem na sua agenda do Google em segundos, no celular e no computador.</p>
+            <button type="button" class="botao botao--leve" id="btn-desconectar-google">Desconectar</button>
+          </div>
+
+          <div id="google-desligado" hidden>
+            <p class="obs">Receba cada consulta também no seu Google Agenda, atualizada sozinha. Leva 2 minutos, no computador:</p>
+            <ol class="passos-google">
+              <li>Abra as <a href="https://calendar.google.com/calendar/r/settings" target="_blank" rel="noopener">configurações do Google Agenda</a> e, à esquerda, em <strong>Configurações das minhas agendas</strong>, clique na sua agenda.</li>
+              <li>Em <strong>Compartilhar com pessoas e grupos específicos</strong>, clique em <strong>Adicionar pessoas e grupos</strong> e cole este e-mail:
+                <span class="robo">
+                  <code id="google-robo"></code>
+                  <button type="button" class="botao botao--leve botao--pequeno" id="btn-copiar-robo">Copiar</button>
+                </span>
+              </li>
+              <li>Ao lado do e-mail, o Google já vem marcado em <em>Ver detalhes dos eventos</em>. Troque para <strong>Fazer alterações (ver eventos particulares como disponíveis/ocupados)</strong> e clique em <strong>Enviar</strong>. Assim seus compromissos particulares continuam escondidos.</li>
+              <li>Volte aqui, digite o e-mail da sua conta Google e toque em <strong>Conectar</strong>.</li>
+            </ol>
+            <form id="form-google" novalidate>
+              <div class="campo">
+                <label for="google-email">E-mail da sua conta Google</label>
+                <input type="email" id="google-email" maxlength="200" autocomplete="email" placeholder="seunome@gmail.com" required>
+              </div>
+              <p class="erro-campo" id="erro-google"></p>
+              <button type="submit" class="botao" id="btn-conectar-google">Conectar</button>
+            </form>
+          </div>
+        </section>
+
+        
+        <section class="cartao vista-dashboard" id="secao-dashboard" aria-labelledby="titulo-dashboard">
+          <div class="dash-topo">
+            <div>
+              <h2 id="titulo-dashboard" tabindex="-1">Dashboard</h2>
+              <p class="obs" id="dash-subtitulo">Agendamentos recebidos nos últimos 30 dias</p>
+            </div>
+            <div class="alternar" role="group" aria-label="Período">
+              <button type="button" class="alternar__botao" data-dias="30" aria-pressed="true">30 dias</button>
+              <button type="button" class="alternar__botao" data-dias="90" aria-pressed="false">3 meses</button>
+            </div>
+          </div>
+
+          <p class="dash-aviso" id="dash-exemplo" hidden>
+            <span><strong>Exemplo com dados fictícios.</strong> Os números do consultório aparecem aqui conforme os pacientes agendam.</span>
+            <button type="button" class="botao botao--leve botao--pequeno" id="btn-dash-reais">Ver dados reais</button>
+          </p>
+          <p class="dash-aviso" id="dash-pouco" hidden>
+            <span>Ainda há poucos agendamentos para tirar conclusões. Quer ver como fica com o consultório cheio?</span>
+            <button type="button" class="botao botao--leve botao--pequeno" id="btn-dash-exemplo">Ver exemplo</button>
+          </p>
+
+          <p class="dash-carregando" id="dash-carregando" hidden>Carregando…</p>
+          <div id="dash-conteudo">
+            <ul class="dash-numeros" id="dash-numeros"></ul>
+
+            <h3 class="subtitulo">Dias e horários mais procurados</h3>
+            <p class="obs dash-destaque" id="dash-pico"></p>
+            <div class="mapa-calor-caixa">
+              <table class="mapa-calor" id="dash-mapa">
+                <caption class="vh">Agendamentos por dia da semana e hora</caption>
+              </table>
+              <div class="mapa-calor-dica" id="dash-dica" role="status" hidden></div>
+              <p class="mapa-legenda" aria-hidden="true">
+                <span>Menos</span>
+                <span class="mapa-legenda__faixa"><i class="nv0"></i><i class="nv1"></i><i class="nv2"></i><i class="nv3"></i><i class="nv4"></i><i class="nv5"></i></span>
+                <span>Mais</span>
+              </p>
+            </div>
+
+            <h3 class="subtitulo">Motivos mais comuns</h3>
+            <ol class="dash-motivos" id="dash-motivos"></ol>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="banco-de-mentira.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>
