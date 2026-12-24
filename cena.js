@@ -3,7 +3,7 @@ const W=4.6,PE=3.9,RY=2.35,VAO=8,NV=6,FIM=4-VAO*NV;              // meia largura
 const celular=matchMedia('(max-width:760px),(pointer:coarse)').matches,calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V=(x,y,z)=>new THREE.Vector3(x,y,z),juntar=l=>THREE.BufferGeometryUtils.mergeBufferGeometries(l.map(g=>g.index?g.toNonIndexed():g));
 const cv=document.getElementById('c'),R=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
-R.outputEncoding=THREE.LinearEncoding;R.shadowMap.enabled=true;R.shadowMap.type=celular?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+R.debug.checkShaderErrors=/[?&]erros/.test(location.search);R.outputEncoding=THREE.LinearEncoding;R.shadowMap.enabled=true;R.shadowMap.type=celular?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
 const cena=new THREE.Scene;cena.background=new THREE.Color(1.5,1.32,1.02);cena.fog=new THREE.Fog('#b98448',22,120);
 const cam=new THREE.PerspectiveCamera(60,1,.08,120);cam.rotation.order='YXZ';
 {const p=new THREE.PMREMGenerator(R);cena.environment=p.fromScene(new THREE.RoomEnvironment,.04).texture;p.dispose()}
@@ -59,7 +59,7 @@ const ZA=-VAO*5-.2,RA=2.15;   // centro e raio do espelho d'água
 const espelho=new THREE.Reflector(new THREE.PlaneGeometry(1,1),{textureWidth:16,textureHeight:16,clipBias:.003,multisample:0});espelho.rotation.x=-Math.PI/2;espelho.updateMatrixWorld();
 espelho.getRenderTarget().texture.type=THREE.HalfFloatType;const UR={tR:{value:espelho.getRenderTarget().texture},mR:{value:espelho.material.uniforms.textureMatrix.value},t:U.t,tN:{value:T.ruido}};
 const img=(k,cor)=>{const t=new THREE.TextureLoader(carga).load(TEX[k]);if(cor)t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t};
-const somem=[],carga=new THREE.LoadingManager;
+let imagensProntas=false;const somem=[],carga=new THREE.LoadingManager;carga.onLoad=()=>imagensProntas=true;
 const mPiso=std({map:img('madeira_diffuse',1),bumpMap:img('madeira_bump'),bumpScale:.004,roughnessMap:img('madeira_roughness'),roughness:.72,envMapIntensity:.25,color:'#c89468'});
 [mPiso.map,mPiso.bumpMap,mPiso.roughnessMap].forEach(t=>t.repeat.set(.42,.21));
 mPiso.onBeforeCompile=s=>{Object.assign(s.uniforms,UR);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform mat4 mR;varying vec4 vR;varying vec3 vW;').replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(position,1.)).xyz;vR=mR*modelMatrix*vec4(position,1.);');
@@ -108,7 +108,8 @@ palmeira(-3.5,FIM+.9,2.1,1);palmeira(3.5,FIM+.9,2.2,0);vasos.push([-2.75,FIM+.75
 potes.forEach((l,i)=>l.length&&malha(juntar(l),mPotes[i]));malha(juntar(talos),std({color:'#7c8a3e',roughness:.7}));
 {const I=new THREE.InstancedMesh(gFronde,mFronde,mt.length),c=new THREE.Color;mt.forEach((m,i)=>{I.setMatrixAt(i,m);I.setColorAt(i,c.setHSL(entre(.2,.27),.35,entre(.68,.95)))});I.castShadow=I.receiveShadow=true;I.frustumCulled=false;cena.add(I)}
 // calatheas (modelo pronto)
-const prontaPlanta=new Promise(ok=>{const b=Uint8Array.from(atob(PLANTA),c=>c.charCodeAt(0)).buffer;new THREE.GLTFLoader().parse(b,'',g=>{g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(!o.isMesh)return;const m=o.material;m.envMapIntensity=.45;MATS.push([m,.45]);if(m.alphaTest>0){m.side=THREE.DoubleSide;m.alphaToCoverage=true;m.roughness=.5;m.metalness=0}const I=new THREE.InstancedMesh(o.geometry,m,vasos.length),d=new THREE.Object3D;vasos.forEach(([x,z,s],i)=>{d.position.set(x,0,z);d.rotation.set(0,i*1.9,0);d.scale.setScalar(s);d.updateMatrix();I.setMatrixAt(i,d.matrix.clone().multiply(o.matrixWorld))});I.castShadow=I.receiveShadow=true;I.frustumCulled=false;cena.add(I)});vasos.forEach(([x,z,s])=>contato(x,z,.34*s));ok()},e=>{console.warn(e);ok()})});
+// entra depois do primeiro quadro, para a galeria abrir sem esperar por ela
+const trazerCalatheas=()=>new Promise(ok=>{const s=document.createElement('script');s.src='dados/planta.js';s.onerror=ok;s.onload=()=>{const b=Uint8Array.from(atob(PLANTA),c=>c.charCodeAt(0)).buffer;new THREE.GLTFLoader().parse(b,'',g=>{g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(!o.isMesh)return;const m=o.material;m.envMapIntensity=.45;MATS.push([m,.45]);if(m.alphaTest>0){m.side=THREE.DoubleSide;m.alphaToCoverage=true;m.roughness=.5;m.metalness=0}const I=new THREE.InstancedMesh(o.geometry,m,vasos.length),d=new THREE.Object3D;vasos.forEach(([x,z,s],i)=>{d.position.set(x,0,z);d.rotation.set(0,i*1.9,0);d.scale.setScalar(s);d.updateMatrix();I.setMatrixAt(i,d.matrix.clone().multiply(o.matrixWorld))});I.castShadow=I.receiveShadow=true;I.frustumCulled=false;cena.add(I)});vasos.forEach(([x,z,s])=>contato(x,z,.34*s));ok()},e=>{console.warn(e);ok()})};document.body.append(s)});
 
 /* ---------- raios de sol com volume e poeira ---------- */
 const raios=[],feixes=[];{const g=new THREE.PlaneGeometry(1,1,1,1);g.translate(0,-.5,0);
